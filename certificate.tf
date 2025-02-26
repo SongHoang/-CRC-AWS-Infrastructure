@@ -1,10 +1,10 @@
 resource "aws_acm_certificate" "cloudfront_cert" {
-  domain_name       = "var.domainName"
+  domain_name       = var.domainName
   validation_method = "DNS"
 
-  subject_alternative_names = [
-    "*.${var.website_s3}"
-  ]
+  # subject_alternative_names = [
+  #   "*.${var.website_s3}"
+  # ]
 
   lifecycle {
     create_before_destroy = true
