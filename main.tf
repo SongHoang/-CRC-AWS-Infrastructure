@@ -24,6 +24,11 @@ provider "aws" {
   region     = var.aws_region
 }
 
+provider "aws" {
+  alias  = "useast1"
+  region = "us-east-1"
+}
+
 resource "aws_s3_bucket" "my_bucket" {
   bucket = var.website_s3
   tags = {
@@ -100,11 +105,10 @@ resource "aws_s3_object" "upload_javascript" {
 
 resource "aws_s3_bucket_website_configuration" "website-config" {
   bucket = aws_s3_bucket.my_bucket.id
-  index_document {
-    suffix = "index.html"
-  }
-  error_document {
-    key = " error.html"
+
+  redirect_all_requests_to{
+    host_name = var.domainName
+    protocol = "https"
   }
 }
 

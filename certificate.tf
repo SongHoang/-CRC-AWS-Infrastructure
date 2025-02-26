@@ -1,10 +1,11 @@
 resource "aws_acm_certificate" "cloudfront_cert" {
+  provider = aws.useast1 
   domain_name       = var.domainName
   validation_method = "DNS"
 
-  # subject_alternative_names = [
-  #   "*.${var.website_s3}"
-  # ]
+  subject_alternative_names = [
+    "*.${var.domainName}"
+  ]
 
   lifecycle {
     create_before_destroy = true
@@ -12,6 +13,7 @@ resource "aws_acm_certificate" "cloudfront_cert" {
 }
 
 resource "aws_acm_certificate_validation" "cloudfront_cert_validation" {
+  provider = aws.useast1
   certificate_arn         = aws_acm_certificate.cloudfront_cert.arn
-  validation_record_fqdns = [for record in aws_route53_record.cert_validation : record.fqdn]
+  validation_record_fqdns = [aws_route53_record.cert_validation.fqdn]
 }

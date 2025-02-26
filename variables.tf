@@ -3,7 +3,7 @@
 variable "website_s3" {
   type        = string
   description = "S3 Bucket name for the website"
-  default     = "www.isonghoang.com"
+  default     = "isonghoang.com"
 }
 
 # Name this as the domain name of the website
