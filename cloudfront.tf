@@ -2,6 +2,7 @@ resource "aws_cloudfront_distribution" "my_distribution" {
 
   depends_on = [aws_s3_bucket.my_bucket]
 
+  
   origin {
     domain_name = "${var.domainName}.s3.amazonaws.com"
     origin_id   = "s3-origin"
@@ -40,7 +41,7 @@ resource "aws_cloudfront_distribution" "my_distribution" {
   default_root_object = "index.html"
 
   aliases = [
-    "${var.domainName}"
+    "${var.domainName}", "www.${var.domainName}"
   ]
 }
 
